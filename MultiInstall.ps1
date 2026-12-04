@@ -10,8 +10,8 @@ $script:MainMenuIntroShown = $false
 
 function Show-MatrixRain {
     param(
-        [int]$DurationMs = 1800,
-        [int]$FrameDelayMs = 40
+        [int]$DurationMs = 3000,
+        [int]$FrameDelayMs = 20
     )
 
     try {
@@ -37,7 +37,7 @@ function Show-MatrixRain {
 
         while ($sw.ElapsedMilliseconds -lt $DurationMs) {
             for ($c = 0; $c -lt $width; $c++) {
-                if ((Get-Random -Minimum 0 -Maximum 100) -lt 30) {
+                if ((Get-Random -Minimum 0 -Maximum 100) -lt 45) {
                     $row = $drops[$c]
 
                     if ($row -ge 0 -and $row -lt $height) {
@@ -45,7 +45,7 @@ function Show-MatrixRain {
                         Write-Host $matrixChars[(Get-Random -Maximum $matrixChars.Length)] -NoNewline -ForegroundColor DarkGreen
                     }
 
-                    $newRow = $row + 1
+                    $newRow = $row + 2
                     if ($newRow -ge 0 -and $newRow -lt $height) {
                         [Console]::SetCursorPosition($c, $newRow)
                         Write-Host $matrixChars[(Get-Random -Maximum $matrixChars.Length)] -NoNewline -ForegroundColor Green
@@ -78,6 +78,7 @@ function Show-MenuDropIn {
     $noiseChars = '01ｱｲｳｴｵｶｷｸｹｺﾊﾋﾌﾍﾎ#$%&*+-/<>='.ToCharArray()
 
     try {
+        Clear-Host
         [Console]::CursorVisible = $false
 
         for ($i = 0; $i -lt $Lines.Count; $i++) {
@@ -152,30 +153,29 @@ function Show-MainMenu {
 
     if (-not $script:MainMenuIntroShown) {
         Show-MatrixRain
-        Show-MenuDropIn -Lines $lines -Color Green
         $script:MainMenuIntroShown = $true
     }
-    else {
-        Clear-Host
-        $lines | ForEach-Object { Write-Host $_ }
-    }
+
+    Show-MenuDropIn -Lines $lines -Color Green
 }
 
 function Show-PodstawoweMenu {
-    Clear-Host
     $Host.UI.RawUI.ForegroundColor = 'Green'
-    Write-Host "╔═══════════ Podstawowe ═══════════╗"
-    Write-Host "║1. Google Chrome                  ║"
-    Write-Host "║2. WinRAR                         ║"
-    Write-Host "║3. InfanView                      ║"
-    Write-Host "║4. K-Lite Codec Pack Mega         ║"
-    Write-Host "║5. PDF-XChange Editor             ║"
-    Write-Host "║6. TeamViewer                     ║"
-    Write-Host "║7. SpotX (Spotify mod)            ║"
-    Write-Host "║8. Office                         ║"
-    Write-Host "║9. Wszystkie podstawowe (1-5)     ║"
-    Write-Host "║0. Powrót                         ║"
-    Write-Host "╚══════════════════════════════════╝"
+    $lines = @(
+        "╔═══════════ Podstawowe ═══════════╗",
+        "║1. Google Chrome                  ║",
+        "║2. WinRAR                         ║",
+        "║3. InfanView                      ║",
+        "║4. K-Lite Codec Pack Mega         ║",
+        "║5. PDF-XChange Editor             ║",
+        "║6. TeamViewer                     ║",
+        "║7. SpotX (Spotify mod)            ║",
+        "║8. Office                         ║",
+        "║9. Wszystkie podstawowe (1-5)     ║",
+        "║0. Powrót                         ║",
+        "╚══════════════════════════════════╝"
+    )
+    Show-MenuDropIn -Lines $lines -Color Green
 }
 
 function Execute-Podstawowe {
@@ -223,20 +223,22 @@ function Execute-Podstawowe {
 }
 
 function Show-ZaawansowaneMenu {
-    Clear-Host
     $Host.UI.RawUI.ForegroundColor = 'Green'
-    Write-Host "╔══════════ Zaawansowane ══════════╗"
-    Write-Host "║1. Winaero Tweaker                ║"
-    Write-Host "║2. LocalSend                      ║"
-    Write-Host "║3. Notepad++                      ║"
-    Write-Host "║4. Menu kontekstowe pulpitu       ║"
-    Write-Host "║5. ADB Manager by J.K             ║"
-    Write-Host "║6. TeamViewer - ClassicUI         ║"
-    Write-Host "║7. TightVNC                       ║"
-    Write-Host "║8. IObit Uninstaller + Unlocker   ║"
-    Write-Host "║9. qBittorrent                    ║"
-    Write-Host "║0. Powrót                         ║"
-    Write-Host "╚══════════════════════════════════╝"
+    $lines = @(
+        "╔══════════ Zaawansowane ══════════╗",
+        "║1. Winaero Tweaker                ║",
+        "║2. LocalSend                      ║",
+        "║3. Notepad++                      ║",
+        "║4. Menu kontekstowe pulpitu       ║",
+        "║5. ADB Manager by J.K             ║",
+        "║6. TeamViewer - ClassicUI         ║",
+        "║7. TightVNC                       ║",
+        "║8. IObit Uninstaller + Unlocker   ║",
+        "║9. qBittorrent                    ║",
+        "║0. Powrót                         ║",
+        "╚══════════════════════════════════╝"
+    )
+    Show-MenuDropIn -Lines $lines -Color Green
 }
 
 function Execute-Zaawansowane {
@@ -264,14 +266,16 @@ function Execute-Zaawansowane {
 }
 
 function Show-AktywatoryMenu {
-    Clear-Host
     $Host.UI.RawUI.ForegroundColor = 'Green'
-    Write-Host "╔═══════════ Aktywatory ═══════════╗"
-    Write-Host "║1. Windows & Office (Permanent)   ║"
-    Write-Host "║2. Windows & Office (Renewal)     ║"
-    Write-Host "║3. WinRAR                         ║"
-    Write-Host "║0. Powrót                         ║"
-    Write-Host "╚══════════════════════════════════╝"
+    $lines = @(
+        "╔═══════════ Aktywatory ═══════════╗",
+        "║1. Windows & Office (Permanent)   ║",
+        "║2. Windows & Office (Renewal)     ║",
+        "║3. WinRAR                         ║",
+        "║0. Powrót                         ║",
+        "╚══════════════════════════════════╝"
+    )
+    Show-MenuDropIn -Lines $lines -Color Green
 }
 
 function Execute-Aktywatory {
@@ -290,15 +294,17 @@ function Execute-Aktywatory {
 }
 
 function Show-TestMenu {
-    Clear-Host
     $Host.UI.RawUI.ForegroundColor = 'Green'
-    Write-Host "╔════ Test ustawień domyślnych ════╗"
-    Write-Host "║1. Przeglądarka                   ║"
-    Write-Host "║2. Muzyka                         ║"
-    Write-Host "║3. Zdjęcia                        ║"
-    Write-Host "║4. Filmy                          ║"
-    Write-Host "║0. Powrót                         ║"
-    Write-Host "╚══════════════════════════════════╝"
+    $lines = @(
+        "╔════ Test ustawień domyślnych ════╗",
+        "║1. Przeglądarka                   ║",
+        "║2. Muzyka                         ║",
+        "║3. Zdjęcia                        ║",
+        "║4. Filmy                          ║",
+        "║0. Powrót                         ║",
+        "╚══════════════════════════════════╝"
+    )
+    Show-MenuDropIn -Lines $lines -Color Green
 }
 
 function Execute-Test {
@@ -318,13 +324,15 @@ function Execute-Test {
 }
 
 function Show-WingetMenu {
-    Clear-Host
     $Host.UI.RawUI.ForegroundColor = 'Green'
-    Write-Host "╔═══════ Winget - aktualizacje ═══════╗"
-    Write-Host "║1. Wyszukaj aktualizacje             ║"
-    Write-Host "║2. Zainstaluj aktualizacje           ║"
-    Write-Host "║0. Powrót                            ║"
-    Write-Host "╚═════════════════════════════════════╝"
+    $lines = @(
+        "╔═══════ Winget - aktualizacje ═══════╗",
+        "║1. Wyszukaj aktualizacje             ║",
+        "║2. Zainstaluj aktualizacje           ║",
+        "║0. Powrót                            ║",
+        "╚═════════════════════════════════════╝"
+    )
+    Show-MenuDropIn -Lines $lines -Color Green
 }
 
 function Execute-Winget {
