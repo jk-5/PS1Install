@@ -10,7 +10,7 @@ $script:MainMenuIntroShown = $false
 
 function Show-MatrixRain {
     param(
-        [int]$DurationMs = 3000,
+        [int]$DurationMs = 5000,
         [int]$FrameDelayMs = 20
     )
 
@@ -138,7 +138,7 @@ function Show-MainMenu {
     $lines = @(
         "╔══════════════════════════════════╗",
         "║      Multi Installer by J.K      ║",
-        "║         v.26.12.05.00.09         ║",
+        "║         v.26.12.05.00.18         ║",
         "╠══════════════════════════════════╣",
         "║1. Podstawowe                     ║",
         "║2. Zaawansowane                   ║",
