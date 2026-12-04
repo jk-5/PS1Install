@@ -130,6 +130,7 @@ function Show-Outro {
     }
 
     Write-Host ""
+    Show-MatrixRain
 }
 
 #endregion
@@ -138,7 +139,7 @@ function Show-MainMenu {
     $lines = @(
         "╔══════════════════════════════════╗",
         "║      Multi Installer by J.K      ║",
-        "║         v.26.12.05.00.18         ║",
+        "║         v.26.12.05.00.26         ║",
         "╠══════════════════════════════════╣",
         "║1. Podstawowe                     ║",
         "║2. Zaawansowane                   ║",
