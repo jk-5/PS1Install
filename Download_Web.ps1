@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 # Enable TLSv1.2 for compatibility with older clients
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-cls
+Clear-Host
 
 $webUrl = "https://raw.githubusercontent.com/jk-5/PS1Install/main/Files/web.html"
 
@@ -14,5 +14,5 @@ $destinationPath = Join-Path -Path $desktopPath -ChildPath "\web.html"
 Copy-Item -Path $webInstaller -Destination $destinationPath
 Remove-Item -Path $webInstaller
 
-cls
+Clear-Host
 Write-Host "Pobieranie strony testowej ukończone."

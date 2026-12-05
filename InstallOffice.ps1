@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 # Enable TLSv1.2 for compatibility with older clients
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-cls
+Clear-Host
 
 # Definicja zmiennych
 $officeUrl = "https://raw.githubusercontent.com/jk-5/PS1Install/main/Files/Office_install/setup.exe"
@@ -28,6 +28,6 @@ Remove-Item -Path $officeInstaller
 Remove-Item -Path $configurationInstaller
 
 # Uruchomienie Word
-cls
+Clear-Host
 Write-Host "Instalacja pakietu Microsoft Office Home 2024 PL Retail x64 ukończona."
 Start-Process -FilePath $app

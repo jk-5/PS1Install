@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 # Enable TLSv1.2 for compatibility with older clients
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-cls
+Clear-Host
 
 # Definicja zmiennych
 $langUrl = "https://www.irfanview.net/lang/irfanview_lang_polski.exe"
@@ -15,7 +15,7 @@ Start-Process -FilePath $langInstaller -Wait
 Remove-Item -Path $langInstaller
 
 # Uruchomienie IrfanView
-cls
+Clear-Host
 Write-Host "Instalacja IrfanView ukończona."
 Start-Process -FilePath $app
 

@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 # Enable TLSv1.2 for compatibility with older clients
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-cls
+Clear-Host
 
 $videoUrl = "https://raw.githubusercontent.com/jk-5/PS1Install/main/Files/video.mp4"
 
@@ -14,5 +14,5 @@ $destinationPath = Join-Path -Path $desktopPath -ChildPath "\video.mp4"
 Copy-Item -Path $videoInstaller -Destination $destinationPath
 Remove-Item -Path $videoInstaller
 
-cls
+Clear-Host
 Write-Host "Pobieranie filmu testowego ukończone."
