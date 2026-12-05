@@ -1,51 +1,365 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Odliczanie</title>
+    <!-- Awaryjne przekierowanie, gdy JavaScript jest wyłączony -->
+    <noscript><meta http-equiv="refresh" content="5;url=https://jk-5.github.io/"></noscript>
     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            text-align: center;
-            padding: 50px;
+        :root {
+            --c1: #7c3aed;
+            --c2: #06b6d4;
+            --c3: #ec4899;
+            --text: #f8fafc;
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body { height: 100%; overflow: hidden; }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            color: var(--text);
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #0b3d5c);
+            background-size: 400% 400%;
+            animation: bgShift 15s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            transition: opacity .6s ease, filter .6s ease;
+        }
+
+        body.leaving { opacity: 0; filter: blur(12px); }
+
+        @keyframes bgShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Tło z cząsteczkami */
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+
+        /* Rozmyte, pływające kule światła */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .45;
+            z-index: 0;
+            animation: float 18s ease-in-out infinite;
+        }
+        .blob.a { width: 380px; height: 380px; background: var(--c1); top: -100px; left: -80px; }
+        .blob.b { width: 320px; height: 320px; background: var(--c2); bottom: -90px; right: -60px; animation-delay: -6s; }
+        .blob.c { width: 260px; height: 260px; background: var(--c3); top: 40%; left: 60%; animation-delay: -12s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33%      { transform: translate(60px, -40px) scale(1.1); }
+            66%      { transform: translate(-40px, 50px) scale(.9); }
+        }
+
+        /* Szklana karta */
+        .card {
+            position: relative;
+            z-index: 1;
+            max-width: 560px;
+            width: 100%;
+            padding: 48px 32px 40px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .15);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .45);
+            animation: cardIn 1s cubic-bezier(.2, .9, .3, 1.2) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(40px) scale(.92); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        h1 {
+            font-size: clamp(1.25rem, 4vw, 1.9rem);
+            line-height: 1.35;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--c2), #a78bfa, var(--c3), var(--c2));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 6s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 300% 0; }
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            opacity: .7;
+            font-size: .95rem;
+        }
+
+        /* Pierścień postępu wokół licznika */
+        .ring-wrap {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 36px auto 28px;
+        }
+
+        .ring-wrap svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 0 12px rgba(6, 182, 212, .6));
+        }
+
+        .ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, .1);
+            stroke-width: 10;
+        }
+
+        .ring {
+            fill: none;
+            stroke: url(#grad);
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear;
+        }
+
         #counter {
-            font-size: 2em;
-            font-weight: bold;
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(167, 139, 250, .9), 0 0 40px rgba(6, 182, 212, .5);
+        }
+
+        #counter.pop { animation: pop .5s cubic-bezier(.2, .9, .3, 1.4); }
+
+        @keyframes pop {
+            0%   { transform: scale(1.6); opacity: 0; filter: blur(6px); }
+            100% { transform: scale(1);   opacity: 1; filter: blur(0); }
+        }
+
+        /* Fala rozchodząca się co sekundę */
+        .pulse {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(167, 139, 250, .7);
+            animation: pulse 1s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(.7); opacity: 1; }
+            to   { transform: scale(1.5); opacity: 0; }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 999px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--c1), var(--c2));
+            box-shadow: 0 8px 24px rgba(124, 58, 237, .45);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(6, 182, 212, .55);
+        }
+
+        /* Mniej ruchu dla osób, które tego potrzebują */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
 <body>
 
-<h1>Strona testowa, zaraz zostaniesz przekierowany na stronę główną</h1>
-<div id="counter">5</div>
+<canvas id="particles"></canvas>
+<div class="blob a"></div>
+<div class="blob b"></div>
+<div class="blob c"></div>
+
+<main class="card">
+    <h1>Strona testowa, zaraz zostaniesz przekierowany na stronę główną</h1>
+    <p class="subtitle">Powiązanie plików .html z przeglądarką działa poprawnie ✓</p>
+
+    <div class="ring-wrap" id="ringWrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+                <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%"   stop-color="#06b6d4"/>
+                    <stop offset="50%"  stop-color="#a78bfa"/>
+                    <stop offset="100%" stop-color="#ec4899"/>
+                </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring" id="ring" cx="60" cy="60" r="52"/>
+        </svg>
+        <div id="counter" aria-live="polite">5</div>
+    </div>
+
+    <a class="btn" id="goNow" href="https://jk-5.github.io/">Przejdź teraz →</a>
+</main>
 
 <script>
-    // Funkcja odliczająca
+    var TARGET_URL = 'https://jk-5.github.io/';
+
+    // ===== Odliczanie z pierścieniem postępu =====
     function countdown() {
         var counterElement = document.getElementById('counter');
-        var count = parseInt(counterElement.innerHTML);
+        var ring = document.getElementById('ring');
+        var ringWrap = document.getElementById('ringWrap');
+        var total = parseInt(counterElement.innerHTML, 10);
+        var count = total;
 
-        // Zmniejsz licznik o 1 co sekundę
-        var countdownInterval = setInterval(function() {
+        var circumference = 2 * Math.PI * 52;
+        ring.style.strokeDasharray = circumference;
+        ring.style.strokeDashoffset = 0;
+
+        function redirect() {
+            document.body.classList.add('leaving');
+            setTimeout(function () {
+                window.location.href = TARGET_URL;
+            }, 600);
+        }
+
+        document.getElementById('goNow').addEventListener('click', function (e) {
+            e.preventDefault();
+            clearInterval(countdownInterval);
+            redirect();
+        });
+
+        var countdownInterval = setInterval(function () {
             count--;
 
-            // Aktualizuj widoczny licznik
-            counterElement.innerHTML = count;
+            // Animacja zmiany cyfry
+            counterElement.innerHTML = Math.max(count, 0);
+            counterElement.classList.remove('pop');
+            void counterElement.offsetWidth;
+            counterElement.classList.add('pop');
 
-            // Sprawdź, czy odliczanie zakończone
+            // Fala
+            var p = document.createElement('div');
+            p.className = 'pulse';
+            ringWrap.appendChild(p);
+            setTimeout(function () { p.remove(); }, 1000);
+
+            // Postęp pierścienia
+            ring.style.strokeDashoffset = circumference * (1 - count / total);
+
             if (count <= 0) {
-                // Przenieś użytkownika na nową stronę
-                window.location.href = 'https://jk-5.github.io/';
-                // Wyczyść interwał odliczania
                 clearInterval(countdownInterval);
+                redirect();
             }
         }, 1000);
     }
 
-    // Uruchom odliczanie po załadowaniu strony
-    document.addEventListener('DOMContentLoaded', function() {
+    // ===== Cząsteczki reagujące na kursor =====
+    function particles() {
+        var canvas = document.getElementById('particles');
+        var ctx = canvas.getContext('2d');
+        var dpr = window.devicePixelRatio || 1;
+        var w, h, pts = [];
+        var mouse = { x: -9999, y: -9999 };
+
+        function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            var n = Math.min(110, Math.floor(w * h / 12000));
+            pts = [];
+            for (var i = 0; i < n; i++) {
+                pts.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - .5) * .6,
+                    vy: (Math.random() - .5) * .6,
+                    r: Math.random() * 2 + 1
+                });
+            }
+        }
+
+        window.addEventListener('resize', resize);
+        window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener('mouseleave', function () { mouse.x = mouse.y = -9999; });
+        resize();
+
+        function frame() {
+            ctx.clearRect(0, 0, w, h);
+
+            for (var i = 0; i < pts.length; i++) {
+                var p = pts[i];
+
+                // Delikatne odpychanie od kursora
+                var dx = p.x - mouse.x, dy = p.y - mouse.y;
+                var d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 120 && d > 0) {
+                    p.x += dx / d * 1.5;
+                    p.y += dy / d * 1.5;
+                }
+
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > w) p.vx *= -1;
+                if (p.y < 0 || p.y > h) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(200, 220, 255, .8)';
+                ctx.fill();
+
+                // Linie między bliskimi cząsteczkami
+                for (var j = i + 1; j < pts.length; j++) {
+                    var q = pts[j];
+                    var ex = p.x - q.x, ey = p.y - q.y;
+                    var dist = ex * ex + ey * ey;
+                    if (dist < 16900) {
+                        ctx.strokeStyle = 'rgba(167, 139, 250,' + (1 - dist / 16900) * .35 + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(q.x, q.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            frame();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        particles();
         countdown();
     });
 </script>
