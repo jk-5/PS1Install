@@ -1,4 +1,4 @@
-﻿# Dodaje pozycje do menu kontekstowego pulpitu (odpowiednik pliku .reg).
+﻿# Dodaje pozycje do menu kontekstowego pulpitu
 # HKEY_CLASSES_ROOT dla nowych kluczy systemowych = HKLM\SOFTWARE\Classes
 
 # Enable TLSv1.2 for compatibility with older clients
