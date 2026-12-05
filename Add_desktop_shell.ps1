@@ -1,4 +1,4 @@
-﻿# Dodaje pozycje do menu kontekstowego pulpitu
+# Dodaje pozycje do menu kontekstowego pulpitu (odpowiednik pliku .reg).
 # HKEY_CLASSES_ROOT dla nowych kluczy systemowych = HKLM\SOFTWARE\Classes
 
 # Enable TLSv1.2 for compatibility with older clients
@@ -50,7 +50,9 @@ Set-RegValue 'Settings' 'SettingsURI' 'ms-settings:'
 Set-RegValue 'Settings\command' 'DelegateExecute' $delegate
 
 # --- Menedżer zadań ---
-Set-RegValue 'taskmgr' 'MUIVerb'  'Menedżer zadań'
+# "Menedżer zadań" zapisane kodami znaków, żeby wartość w rejestrze była poprawna
+# niezależnie od kodowania, w jakim PowerShell odczyta plik
+Set-RegValue 'taskmgr' 'MUIVerb'  "Mened$([char]0x017C)er zada$([char]0x0144)"
 Set-RegValue 'taskmgr' 'Icon'     '%SystemRoot%\System32\taskmgr.exe' 'ExpandString'
 Set-RegValue 'taskmgr' 'Position' 'Bottom'
 Set-RegValue 'taskmgr\Command' '(default)' 'taskmgr.exe'
