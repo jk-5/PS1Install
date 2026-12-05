@@ -139,7 +139,7 @@ function Show-MainMenu {
     $lines = @(
         "╔══════════════════════════════════╗",
         "║      Multi Installer by J.K      ║",
-        "║         v.26.12.05.00.26         ║",
+        "║         v.26.12.05.16.22         ║",
         "╠══════════════════════════════════╣",
         "║1. Podstawowe                     ║",
         "║2. Zaawansowane                   ║",
@@ -232,10 +232,10 @@ function Show-ZaawansowaneMenu {
         "║3. Notepad++                      ║",
         "║4. Menu kontekstowe pulpitu       ║",
         "║5. ADB Manager by J.K             ║",
-        "║6. TeamViewer - ClassicUI         ║",
-        "║7. TightVNC                       ║",
-        "║8. IObit Uninstaller + Unlocker   ║",
-        "║9. qBittorrent                    ║",
+		"║6. WiFi Manager by J.K            ║",
+        "║7. TeamViewer - ClassicUI         ║",
+        "║8. TightVNC                       ║",
+        "║9. IObit Uninstaller + Unlocker   ║",
         "║0. Powrót                         ║",
         "╚══════════════════════════════════╝"
     )
@@ -252,13 +252,13 @@ function Execute-Zaawansowane {
             '3' { winget install Notepad++.Notepad++ }
             '4' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/Add_desktop_shell.ps1 | iex }
             '5' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallADB_Manager_by_J.K.ps1 | iex }
-            '6' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/TeamViewerClassicUI.ps1 | iex }
-            '7' { winget install GlavSoft.TightVNC }
-            '8' { 
+			'6' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/RunWiFi_Manager_by_J.K.ps1 | iex }
+            '7' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/TeamViewerClassicUI.ps1 | iex }
+            '8' { winget install GlavSoft.TightVNC }
+            '9' { 
                   winget install IObit.Uninstaller
                   winget install IObit.IObitUnlocker
             }
-            '9' { winget install qBittorrent.qBittorrent }
             '0' { return }
             default { Write-Host "Nieprawidłowy wybór." }
         }
