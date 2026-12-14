@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop"
 Clear-Host
 
 # Definicja zmiennych
-$setupUrl = "https://github.com/jk-5/PS1Install/raw/refs/heads/main/Files/Setup_ADB_Manager_by_J.K_26.12.14.0135.exe"
+$setupUrl = "https://github.com/jk-5/PS1Install/raw/refs/heads/main/Files/Setup_ADB_Manager_by_J.K_26.12.14.2335.exe"
 $setupInstaller = "$env:TEMP\ADB_Manager_by_J.K.exe"
 
 # Pobranie i uruchomienie instalatora
