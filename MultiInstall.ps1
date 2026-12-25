@@ -139,7 +139,7 @@ function Show-MainMenu {
     $lines = @(
         "╔══════════════════════════════════╗",
         "║      Multi Installer by J.K      ║",
-        "║         v.26.12.05.16.22         ║",
+        "║         v.26.12.25.18.31         ║",
         "╠══════════════════════════════════╣",
         "║1. Podstawowe                     ║",
         "║2. Zaawansowane                   ║",
@@ -167,7 +167,7 @@ function Show-PodstawoweMenu {
         "╔═══════════ Podstawowe ═══════════╗",
         "║1. Google Chrome                  ║",
         "║2. WinRAR                         ║",
-        "║3. InfanView                      ║",
+        "║3. IrfanView                      ║",
         "║4. K-Lite Codec Pack Mega         ║",
         "║5. PDF-XChange Editor             ║",
         "║6. TeamViewer                     ║",
