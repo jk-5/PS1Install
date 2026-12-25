@@ -14,4 +14,4 @@ Start-Process -FilePath $setupInstaller -Wait
 Remove-Item -Path $setupInstaller -Force -ErrorAction SilentlyContinue
 
 Clear-Host
-Write-Host "Instalacja GitHub_Update_Monitor_by_J.K ukończona."
+Write-Host "Instalacja GitHub Update Monitor by J.K ukończona."
