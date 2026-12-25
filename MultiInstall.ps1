@@ -146,6 +146,7 @@ function Show-MainMenu {
         "║3. Aktywatory                     ║",
         "║4. Test ustawień domyślnych       ║",
         "║5. Winget - aktualizacje          ║",
+        "║J. Programs by J.K                ║",
         "║0. Zamknij                        ║",
         "╚══════════════════════════════════╝"
     )
@@ -231,11 +232,9 @@ function Show-ZaawansowaneMenu {
         "║2. LocalSend                      ║",
         "║3. Notepad++                      ║",
         "║4. Menu kontekstowe pulpitu       ║",
-        "║5. ADB Manager by J.K             ║",
-		"║6. WiFi Manager by J.K            ║",
-        "║7. TeamViewer - ClassicUI         ║",
-        "║8. TightVNC                       ║",
-        "║9. IObit Uninstaller + Unlocker   ║",
+        "║5. TeamViewer - ClassicUI         ║",
+        "║6. TightVNC                       ║",
+        "║7. IObit Uninstaller + Unlocker   ║",
         "║0. Powrót                         ║",
         "╚══════════════════════════════════╝"
     )
@@ -251,11 +250,9 @@ function Execute-Zaawansowane {
             '2' { winget install LocalSend.LocalSend }
             '3' { winget install Notepad++.Notepad++ }
             '4' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/Add_desktop_shell.ps1 | iex }
-            '5' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallADB_Manager_by_J.K.ps1 | iex }
-			'6' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/RunWiFi_Manager_by_J.K.ps1 | iex }
-            '7' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/TeamViewerClassicUI.ps1 | iex }
-            '8' { winget install GlavSoft.TightVNC }
-            '9' { 
+            '5' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/TeamViewerClassicUI.ps1 | iex }
+            '6' { winget install GlavSoft.TightVNC }
+            '7' { 
                   winget install IObit.Uninstaller
                   winget install IObit.IObitUnlocker
             }
@@ -363,6 +360,41 @@ function Execute-Winget {
     }
 }
 
+function Show-ProgramsMenu {
+    $Host.UI.RawUI.ForegroundColor = 'Green'
+    $lines = @(
+        "╔════════ Programs by J.K ═════════╗",
+        "║1. ADB Manager by J.K             ║",
+        "║2. WiFi Manager by J.K            ║",
+        "║3. GitHub Update Monitor by J.K   ║",
+        "║0. Powrót                         ║",
+        "╚══════════════════════════════════╝"
+    )
+    Show-MenuDropIn -Lines $lines -Color Green
+}
+
+function Execute-Programs {
+    $securePin = Read-Host "Podaj PIN" -AsSecureString
+    $pin = (New-Object System.Net.NetworkCredential("", $securePin)).Password
+    if ($pin -ne '0000') {
+        Write-Host "Nieprawidłowy PIN."
+        return
+    }
+
+    while ($true) {
+        Show-ProgramsMenu
+        $choice = Read-Host "Wybierz opcję"
+        switch ($choice) {
+            '1' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallADB_Manager_by_J.K.ps1 | iex }
+            '2' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/RunWiFi_Manager_by_J.K.ps1 | iex }
+            '3' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallGitHub_Update_Monitor_by_J.K.ps1 | iex }
+            '0' { return }
+            default { Write-Host "Nieprawidłowy wybór." }
+        }
+        Start-Sleep -Seconds 1
+    }
+}
+
 while ($true) {
     Show-MainMenu
     $mainChoice = Read-Host "Wybierz opcję"
@@ -372,6 +404,7 @@ while ($true) {
         '3' { Execute-Aktywatory }
         '4' { Execute-Test }
         '5' { Execute-Winget }
+        'J' { Execute-Programs }
         '0' { Show-Outro; exit }
         default { Write-Host "Opcja niedostępna." }
     }
