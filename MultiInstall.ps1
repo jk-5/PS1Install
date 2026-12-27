@@ -139,7 +139,7 @@ function Show-MainMenu {
     $lines = @(
         "╔══════════════════════════════════╗",
         "║      Multi Installer by J.K      ║",
-        "║         v.26.12.25.18.31         ║",
+        "║         v.26.12.27.04.59         ║",
         "╠══════════════════════════════════╣",
         "║1. Podstawowe                     ║",
         "║2. Zaawansowane                   ║",
@@ -367,6 +367,7 @@ function Show-ProgramsMenu {
         "║1. ADB Manager by J.K             ║",
         "║2. WiFi Manager by J.K            ║",
         "║3. GitHub Update Monitor by J.K   ║",
+		"║4. PuTTY Launcher by J.K          ║",
         "║0. Powrót                         ║",
         "╚══════════════════════════════════╝"
     )
@@ -388,6 +389,7 @@ function Execute-Programs {
             '1' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallADB_Manager_by_J.K.ps1 | iex }
             '2' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/RunWiFi_Manager_by_J.K.ps1 | iex }
             '3' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallGitHub_Update_Monitor_by_J.K.ps1 | iex }
+			'4' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallPuTTY_Launcher_by_J.K.ps1 | iex }
             '0' { return }
             default { Write-Host "Nieprawidłowy wybór." }
         }
