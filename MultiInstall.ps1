@@ -139,7 +139,7 @@ function Show-MainMenu {
     $lines = @(
         "╔══════════════════════════════════╗",
         "║      Multi Installer by J.K      ║",
-        "║         v.26.12.27.04.59         ║",
+        "║         v.26.12.29.01.52         ║",
         "╠══════════════════════════════════╣",
         "║1. Podstawowe                     ║",
         "║2. Zaawansowane                   ║",
@@ -368,6 +368,7 @@ function Show-ProgramsMenu {
         "║2. WiFi Manager by J.K            ║",
         "║3. GitHub Update Monitor by J.K   ║",
 		"║4. PuTTY Launcher by J.K          ║",
+		"║5. HID Tester by J.K              ║",
         "║0. Powrót                         ║",
         "╚══════════════════════════════════╝"
     )
@@ -375,13 +376,6 @@ function Show-ProgramsMenu {
 }
 
 function Execute-Programs {
-    $securePin = Read-Host "Podaj PIN" -AsSecureString
-    $pin = (New-Object System.Net.NetworkCredential("", $securePin)).Password
-    if ($pin -ne '0000') {
-        Write-Host "Nieprawidłowy PIN."
-        return
-    }
-
     while ($true) {
         Show-ProgramsMenu
         $choice = Read-Host "Wybierz opcję"
@@ -390,6 +384,7 @@ function Execute-Programs {
             '2' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/RunWiFi_Manager_by_J.K.ps1 | iex }
             '3' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallGitHub_Update_Monitor_by_J.K.ps1 | iex }
 			'4' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/InstallPuTTY_Launcher_by_J.K.ps1 | iex }
+			'5' { irm https://raw.githubusercontent.com/jk-5/PS1Install/main/RunHID_Tester_by_J.K.ps1 | iex }
             '0' { return }
             default { Write-Host "Nieprawidłowy wybór." }
         }
